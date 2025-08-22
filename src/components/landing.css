@@ -1,0 +1,210 @@
+/* HEALIX Landing Page - Original Design with Subtle Animations */
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8d5d5 0%, #f0e6e6 100%);
+} 
+
+.healix-container {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #e8d5d5 0%, #f0e6e6 100%);
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  align-items: center;    /* center horizontally */
+  justify-content: center;/* center vertically */
+  gap: 70px;
+  position: relative;
+  overflow: hidden;;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* logo */
+.logo {
+ max-width: 200px; /* adjust logo size */
+  height: auto;
+}
+
+.logo {
+  animation: logoIntro 1.2s ease-out forwards, logoPulse 3s ease-in-out 1.5s infinite;
+}
+
+/* Entrance animation */
+@keyframes logoIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-5deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Gentle pulsing effect after intro */
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+
+/* Main Content */
+.content {
+  text-align: center;
+  color: #2a2a2a;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease;
+}
+
+.content.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pets-section {
+  margin-bottom: 40px;
+}
+
+
+/* Brand Name */
+.brand-name {
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: 8px;
+  margin: 20px 0 10px;
+  color: #2a2a2a;
+  animation: titleGlow 7s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% { 
+    text-shadow: 0 0 5px rgba(42, 42, 42, 0.1);
+  }
+  50% { 
+    text-shadow: 0 0 15px rgba(42, 42, 42, 0.2);
+  }
+}
+
+/* Tagline */
+
+.tagline {
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  color: #666;
+  margin: 0px 0 30px;
+  font-weight: 400;
+  animation: fadeInUp 1s ease 0.5s both, jumpWave 2s ease-in-out 1.5s infinite;
+}
+
+/* Existing fade in effect */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* New jumping/waving motion */
+@keyframes jumpWave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(3px);
+  }
+}
+
+
+/* CTA Button */
+.cta-button {
+  position: relative;
+  padding: 15px 45px;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: white;
+  background: #666;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease 1s both;
+  box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+}
+
+.cta-button:hover {
+  background: #555;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+}
+
+.cta-button:active {
+  transform: translateY(0px);
+}
+
+.cta-button span {
+  position: relative;
+  z-index: 2;
+}
+
+.button-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.cta-button:hover .button-shine {
+  left: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .brand-name {
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+  }
+  
+  .tagline {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+  
+  .cta-button {
+    padding: 12px 35px;
+    font-size: 0.9rem;
+  }
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 2rem;
+    letter-spacing: 3px;
+  }
+}}
